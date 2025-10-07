@@ -61,6 +61,9 @@ class AnswerWriteItem(serializers.ModelSerializer):
     question_id = serializers.IntegerField()
     text = serializers.CharField(allow_blank=True)
 
+    class Meta:
+        model = Answer
+        fields = "__all__"
 
 class AnswerReadSerializer(serializers.ModelSerializer):
     question_id = serializers.IntegerField(source="question.id", read_only=True)
