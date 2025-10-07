@@ -4,7 +4,7 @@ from rest_framework.decorators import action
 from rest_framework.generics import get_object_or_404
 from rest_framework.response import Response
 
-from Workhub.survey.models import Template, Submission
+from Workhub.survey.models import Submission, Template
 from Workhub.survey.serializers import TemplateWriteSerializer, TemplateReadSerializer, SubmissionReadSerializer, \
     SubmissionWriteSerializer
 

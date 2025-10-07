@@ -30,8 +30,9 @@ class TemplateWriteSerializer(serializers.ModelSerializer):
         question_data = validated_data.pop("questions", [])
         template = Template.objects.create(**validated_data)
 
-        for q in question_data:
-            Questions.objects.create(template=template, **q)
+        Questions.objects.bulk_create([
+            Questions(template=template, **q) for q in question_data
+        ])
 
         return template
 
@@ -51,7 +52,7 @@ class TemplateWriteSerializer(serializers.ModelSerializer):
 
 class TemplateReadSerializer(serializers.ModelSerializer):
     questions = QuestionSerializer(many=True, read_only=True)
-
+    x=1
     class Meta:
         model = Template
         fields = ["id", "name", "published", "created_at", "questions"]
